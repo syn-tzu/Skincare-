@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Skincare Routine</title>
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Skincare" />
+  <link id="app-icon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M256 96C256 96 144 226 144 304c0 61.9 50.1 112 112 112s112-50.1 112-112C368 226 256 96 256 96z' fill='url(%23g)'/%3E%3Cpath d='M220 296c0 28 18 52 44 60' stroke='%23ffffff' stroke-width='18' stroke-linecap='round' fill='none' opacity='0.55'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M256 96C256 96 144 226 144 304c0 61.9 50.1 112 112 112s112-50.1 112-112C368 226 256 96 256 96z' fill='url(%23g)'/%3E%3Cpath d='M220 296c0 28 18 52 44 60' stroke='%23ffffff' stroke-width='18' stroke-linecap='round' fill='none' opacity='0.55'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1b2640;
+      --border: #263452;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.16);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: env(safe-area-inset-top, 12px) 14px calc(24px + env(safe-area-inset-bottom, 12px));
+    }
+
+    .app {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-top: 6px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .title-group p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .now-btn {
+      background: var(--surface-2);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .now-btn:active {
+      transform: scale(0.97);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .segmented button.active {
+      background: var(--surface-2);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    .days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .day-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 11px;
+      padding: 9px 2px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .day-btn .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: transparent;
+    }
+
+    .day-btn.retinoid .dot {
+      background: var(--purple);
+    }
+
+    .day-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .layout-grid {
+        grid-template-columns: 1.45fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge.retinoid { background: var(--purple-soft); color: var(--purple); }
+    .badge.recovery { background: var(--green-soft); color: var(--green); }
+    .badge.morning { background: var(--amber-soft); color: var(--amber); }
+    .badge.resurface { background: var(--accent-soft); color: var(--accent); }
+
+    .jiyu-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+    }
+
+    .jiyu-banner.use {
+      background: var(--green-soft);
+      border-color: rgba(52, 211, 153, 0.3);
+      color: #d1fae5;
+    }
+
+    .jiyu-banner.skip {
+      background: var(--rose-soft);
+      border-color: rgba(251, 113, 133, 0.3);
+      color: #ffe4e6;
+    }
+
+    .jiyu-banner.optional {
+      background: var(--amber-soft);
+      border-color: rgba(251, 191, 36, 0.3);
+      color: #fef3c7;
+    }
+
+    .jiyu-icon {
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      cursor: pointer;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .step.done {
+      opacity: 0.55;
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .checkbox {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #0b1120;
+      transition: all 0.15s ease;
+    }
+
+    .step.done .checkbox {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .step-body {
+      flex: 1;
+    }
+
+    .step-role {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .step-product {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .step.done .step-product {
+      text-decoration: line-through;
+    }
+
+    .step-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mini-title {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .info-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .info-list strong {
+      color: var(--text);
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: -8px;
+      margin-bottom: 14px;
+    }
+
+    .legend-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--purple);
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title-group">
+        <h1>Skincare Routine</h1>
+        <p id="subtitle">Home & Travel Daily Guide</p>
+      </div>
+      <button class="now-btn" id="nowBtn" type="button">Jump to Now</button>
+    </header>
+
+    <div class="controls">
+      <div class="segmented" role="group" aria-label="Location">
+        <button type="button" id="btnHome" class="active">🏠 Home</button>
+        <button type="button" id="btnTravel">✈️ Travel</button>
+      </div>
+      <div class="segmented" role="group" aria-label="Time of Day">
+        <button type="button" id="btnAM" class="active">☀️ AM</button>
+        <button type="button" id="btnPM">🌙 PM</button>
+      </div>
+    </div>
+
+    <div class="days" id="dayBar"></div>
+    <div class="legend"><span class="legend-dot"></span> Purple dot = Retinoid night</div>
+
+    <div class="layout-grid">
+      <section class="card">
+        <div class="card-header">
+          <h2 id="routineTitle">Routine</h2>
+          <span class="badge" id="routineBadge">AM</span>
+        </div>
+        <div class="jiyu-banner" id="jiyuBanner"></div>
+        <div class="steps" id="stepsList"></div>
+        <div class="card-footer">
+          <span id="progressText">0 of 0 done</span>
+          <button class="reset-btn" id="resetBtn" type="button">Reset Checks</button>
+        </div>
+      </section>
+
+      <aside class="side-stack">
+        <section class="card">
+          <h3 class="mini-title">🧴 Body Care</h3>
+          <ul class="info-list" id="bodyList"></ul>
+        </section>
+
+        <section class="card">
+          <h3 class="mini-title">⚠️ Quick Don't-Mix Rules</h3>
+          <ul class="info-list">
+            <li><strong>One retinoid at a time:</strong> Never stack SVR [A] with Uriage Age Lift, or Sunday Riley 5 Stars with RoC Eye Repair.</li>
+            <li><strong>Protect Copper Peptides:</strong> Keep Biossance Copper Peptide away from JIYU Pads, SVR [A], Tatcha Dewy, and Uriage Age Lift.</li>
+            <li><strong>Skip duplicates:</strong> Pick one growth factor (SkinMedica TNS+ <em>or</em> PCA Pro-Max) and one HA serum (SkinMedica HA5 <em>or</em> PCA HA) per routine.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // Attach inline PWA Web App Manifest
+    const manifest = {
+      name: "Skincare Routine",
+      short_name: "Skincare",
+      start_url: "./",
+      display: "standalone",
+      background_color: "#0b1120",
+      theme_color: "#0f172a",
+      icons: [
+        {
+          src: document.getElementById("app-icon").href,
+          sizes: "512x512",
+          type: "image/svg+xml",
+          purpose: "any maskable"
+        }
+      ]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+    const manifestLink = document.createElement("link");
+    manifestLink.rel = "manifest";
+    manifestLink.href = URL.createObjectURL(manifestBlob);
+    document.head.appendChild(manifestLink);
+
+    const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const FULL_DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+    const ROUTINES = {
+      home: {
+        am: () => ({
+          title: "At-Home Morning",
+          badge: { text: "Protect & Brighten", cls: "morning" },
+          jiyu: {
+            type: "use",
+            icon: "✅",
+            text: "<strong>JIYU Scrubbing Pad:</strong> Use right after cleansing. Let dry 60 seconds before serums."
+          },
+          steps: [
+            { role: "1. Cleanse", product: "Vanicream Gentle Facial Cleanser", note: "Wash off overnight creams without stripping." },
+            { role: "2. Exfoliate", product: "JIYU Scrubbing Pad", note: "Swipe gently across face; wait 60 seconds to dry." },
+            { role: "3. Growth Factor", product: "SkinMedica TNS Advanced+ Serum", note: "Or swap with PCA Skin Pro-Max Age Renewal (use one, not both)." },
+            { role: "4. Antioxidant", product: "Tatcha The Brightening Serum (Orange)", note: "Optional add-on: Naturium Azelaic Acid 10% for redness or uneven tone." },
+            { role: "5. Hydrate (Optional)", product: "SkinMedica HA5 Hydra Collagen", note: "Or PCA Skin HA Boosting Serum if skin feels tight." },
+            { role: "6. Eyes", product: "Clarins Double Serum Eye", note: "Or Biossance Peptide Eye Gel if you wake up puffy." },
+            { role: "7. Protect", product: "Vanicream Facial Moisturizer SPF 30", note: "Layer Vanicream Daily Facial Moisturizer underneath if extra dry." }
+          ]
+        }),
+        pm: (dayIdx) => {
+          const map = {
+            1: { // Mon
+              label: "Retinoid Night",
+              badgeCls: "retinoid",
+              jiyu: { type: "skip", icon: "⛔", text: "<strong>Skip JIYU Pad tonight:</strong> Avoid mixing exfoliating pads with SVR [A] retinol." },
+              face: { product: "SVR [A] Ampoule Lift", note: "2–3 drops on completely dry skin (0.3% pure retinol)." },
+              eyes: { product: "Sunday Riley 5 Stars Eye Serum", note: "Or RoC Eye Repair Dark Circle Cream (pick one)." },
+              cream: { product: "Biossance Squalane + Ectoin Overnight Rescue", note: "Rich barrier support for retinol nights." }
+            },
+            2: { // Tue
+              label: "Non-Retinoid • Plump",
+              badgeCls: "recovery",
+              jiyu: { type: "skip", icon: "⛔", text: "<strong>Skip JIYU Pad tonight:</strong> Lactic acid and Vitamin C in the pad can cancel out Copper Peptides." },
+              face: { product: "Biossance Copper Peptide Rapid Plumping Serum", note: "Apply to slightly damp skin for bounce and hydration." },
+              eyes: { product: "Biossance Marine Algae Eye Cream", note: "Or Clarins Double Serum Eye." },
+              cream: { product: "Tatcha Ageless Enriching Renewal Cream", note: "Locks in peptides overnight." }
+            },
+            3: { // Wed
+              label: "Non-Retinoid • Calm",
+              badgeCls: "recovery",
+              jiyu: { type: "optional", icon: "🟡", text: "<strong>JIYU Pad Optional:</strong> Safe tonight before Uriage Cica-Daily if your skin feels calm; otherwise skip." },
+              face: { product: "Uriage Cica-Daily Serum", note: "Calms and repairs the skin barrier." },
+              eyes: { product: "Biossance Marine Algae Eye Cream", note: "Hydrating and gentle." },
+              cream: { product: "PCA Skin Hyaluronic Acid Overnight Mask", note: "Deep mid-week moisture boost." }
+            },
+            4: { // Thu
+              label: "Retinoid Night",
+              badgeCls: "retinoid",
+              jiyu: { type: "skip", icon: "⛔", text: "<strong>Skip JIYU Pad tonight:</strong> Avoid mixing exfoliating pads with SVR [A] retinol." },
+              face: { product: "SVR [A] Ampoule Lift", note: "2–3 drops on completely dry skin (0.3% pure retinol)." },
+              eyes: { product: "Sunday Riley 5 Stars Eye Serum", note: "Or RoC Eye Repair Dark Circle Cream (pick one)." },
+              cream: { product: "Biossance Squalane + Ectoin Overnight Rescue", note: "Rich barrier support for retinol nights." }
+            },
+            5: { // Fri
+              label: "Non-Retinoid • Plump",
+              badgeCls: "recovery",
+              jiyu: { type: "skip", icon: "⛔", text: "<strong>Skip JIYU Pad tonight:</strong> Lactic acid and Vitamin C in the pad can cancel out Copper Peptides." },
+              face: { product: "Biossance Copper Peptide Rapid Plumping Serum", note: "Apply to slightly damp skin for bounce and hydration." },
+              eyes: { product: "Clarins Double Serum Eye", note: "Firming and nourishing." },
+              cream: { product: "Tatcha Ageless Enriching Renewal Cream", note: "Locks in peptides overnight." }
+            },
+            6: { // Sat
+              label: "Gentle Resurface",
+              badgeCls: "resurface",
+              jiyu: { type: "skip", icon: "⛔", text: "<strong>Skip JIYU Pad tonight:</strong> Don't stack with Tatcha Dewy or Uriage Age Lift (both already resurface)." },
+              face: { product: "Tatcha The Dewy Serum (Purple) or Uriage Age Lift", note: "Gentle smoothing. Once adjusted, you can make Sat a 3rd SVR [A] night instead." },
+              eyes: { product: "Biossance Marine Algae Eye Cream", note: "Keep eyes hydrated." },
+              cream: { product: "Biossance Squalane + Ectoin Overnight Rescue", note: "Seals in moisture." }
+            },
+            0: { // Sun
+              label: "Non-Retinoid • Deep Recovery",
+              badgeCls: "recovery",
+              jiyu: { type: "optional", icon: "🟡", text: "<strong>JIYU Pad Optional:</strong> Safe tonight before Uriage Cica-Daily if your skin feels calm; otherwise skip." },
+              face: { product: "Uriage Cica-Daily Serum", note: "Restores and soothes before Monday's retinol." },
+              eyes: { product: "Biossance Marine Algae Eye Cream", note: "Gentle overnight hydration." },
+              cream: { product: "PCA Skin Hyaluronic Acid Overnight Mask", note: "Overnight hydration reset." }
+            }
+          };
+          const d = map[dayIdx];
+          return {
+            title: `${FULL_DAYS[dayIdx]} Night (Home)`,
+            badge: { text: d.label, cls: d.badgeCls },
+            jiyu: d.jiyu,
+            steps: [
+              { role: "1. Cleanse", product: "Vanicream Gentle Facial Cleanser", note: "Remove SPF and daily buildup." },
+              { role: "2. Face Treatment", product: d.face.product, note: d.face.note },
+              { role: "3. Eyes", product: d.eyes.product, note: d.eyes.note },
+              { role: "4. Lock It In", product: d.cream.product, note: d.cream.note }
+            ]
+          };
+        }
+      },
+      travel: {
+        am: () => ({
+          title: "Travel Morning",
+          badge: { text: "Simple & Protective", cls: "morning" },
+          jiyu: {
+            type: "use",
+            icon: "✅",
+            text: "<strong>JIYU Scrubbing Pad:</strong> Use right after cleansing. Wait 60 seconds before Vitamin C."
+          },
+          steps: [
+            { role: "1. Cleanse", product: "Vanicream Gentle Facial Cleanser", note: "Keep a 3 oz decant for carry-on flights." },
+            { role: "2. Exfoliate", product: "JIYU Scrubbing Pad", note: "Swipe gently; let dry 60 seconds." },
+            { role: "3. Antioxidant", product: "Vanicream Vitamin C Serum", note: "Gentle brightening with ceramides." },
+            { role: "4. Eyes", product: "Biossance Peptide Eye Gel or 5% Niacinamide Eye Serum", note: "Peptide Gel for puffiness; Niacinamide Serum for brightening." },
+            { role: "5. Protect", product: "Vanicream Facial Moisturizer SPF 30", note: "Layer Vanicream Daily Facial Moisturizer underneath on flight days." }
+          ]
+        }),
+        pm: (dayIdx) => {
+          const isEyeRetinoid = [1, 3, 5].includes(dayIdx);
+          if (isEyeRetinoid) {
+            return {
+              title: `${FULL_DAYS[dayIdx]} Night (Travel)`,
+              badge: { text: "Eye Retinoid Night", cls: "retinoid" },
+              jiyu: {
+                type: "skip",
+                icon: "⛔",
+                text: "<strong>Keep JIYU Pad off under-eyes:</strong> Stick to AM-only while traveling, especially on RoC Eye Repair nights."
+              },
+              steps: [
+                { role: "1. Cleanse", product: "Vanicream Gentle Facial Cleanser", note: "Wash away travel grime and SPF." },
+                { role: "2. Eyes (Retinoid)", product: "RoC Eye Repair Dark Circle Cream", note: "1 tiny dab. Top with Biossance Marine Algae Eye Cream if hotel air feels dry." },
+                { role: "3. Moisturize", product: "Vanicream Daily Facial Moisturizer", note: "Hyaluronic acid + ceramides for barrier repair." }
+              ]
+            };
+          }
+          return {
+            title: `${FULL_DAYS[dayIdx]} Night (Travel)`,
+            badge: { text: "Non-Retinoid • Hydrate", cls: "recovery" },
+            jiyu: {
+              type: "optional",
+              icon: "🟡",
+              text: "<strong>JIYU Pad Optional:</strong> Okay on face tonight if skin feels great; skip if cabin/hotel air makes skin tight."
+            },
+            steps: [
+              { role: "1. Cleanse", product: "Vanicream Gentle Facial Cleanser", note: "Gentle evening wash." },
+              { role: "2. Eyes", product: "Biossance Marine Algae Eye Cream", note: "Rich overnight hydration." },
+              { role: "3. Moisturize", product: "Vanicream Daily Facial Moisturizer", note: "Apply generously in dry hotel air." }
+            ]
+          };
+        }
+      }
+    };
+
+    const state = {
+      location: localStorage.getItem("skincare_loc") || "home",
+      period: new Date().getHours() < 15 ? "am" : "pm",
+      day: new Date().getDay()
+    };
+
+    function getCheckKey() {
+      const today = new Date().toISOString().slice(0, 10);
+      return `skincare_checks_${today}_${state.location}_${state.period}_${state.day}`;
+    }
+
+    function loadChecks() {
+      try {
+        return JSON.parse(localStorage.getItem(getCheckKey()) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveChecks(obj) {
+      localStorage.setItem(getCheckKey(), JSON.stringify(obj));
+    }
+
+    function isRetinoidDay(dayIdx) {
+      return state.location === "home"
+        ? [1, 4].includes(dayIdx)
+        : [1, 3, 5].includes(dayIdx);
+    }
+
+    function renderDays() {
+      const bar = document.getElementById("dayBar");
+      bar.innerHTML = "";
+      DAYS.forEach((d, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "day-btn" + (idx === state.day ? " active" : "") + (isRetinoidDay(idx) ? " retinoid" : "");
+        btn.innerHTML = `<span>${d}</span><span class="dot"></span>`;
+        btn.onclick = () => {
+          state.day = idx;
+          render();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderBodyCare() {
+      const list = document.getElementById("bodyList");
+      const isAmlactin = state.period === "pm" && [1, 3, 5].includes(state.day);
+      list.innerHTML = `
+        <li><strong>AmLactin Daily Nourish:</strong> ${
+          isAmlactin
+            ? "<strong>Scheduled tonight!</strong> Apply to arms, legs, and chest (skip face; wear SPF tomorrow)."
+            : "Mon / Wed / Fri nights on arms, legs, and chest (skip face)."
+        }</li>
+        <li><strong>Nivea Creme (Blue Tin):</strong> Any night on dry hands, elbows, or heels (can layer over AmLactin on extra-dry spots).</li>
+      `;
+    }
+
+    function render() {
+      document.getElementById("btnHome").classList.toggle("active", state.location === "home");
+      document.getElementById("btnTravel").classList.toggle("active", state.location === "travel");
+      document.getElementById("btnAM").classList.toggle("active", state.period === "am");
+      document.getElementById("btnPM").classList.toggle("active", state.period === "pm");
+      document.getElementById("subtitle").textContent =
+        `${state.location === "home" ? "Home Kit + Diana's Shelf" : "Travel Kit Only"} • ${FULL_DAYS[state.day]} ${state.period.toUpperCase()}`;
+
+      renderDays();
+      renderBodyCare();
+
+      const data = ROUTINES[state.location][state.period](state.day);
+      document.getElementById("routineTitle").textContent = data.title;
+
+      const badge = document.getElementById("routineBadge");
+      badge.textContent = data.badge.text;
+      badge.className = "badge " + data.badge.cls;
+
+      const banner = document.getElementById("jiyuBanner");
+      banner.className = "jiyu-banner " + data.jiyu.type;
+      banner.innerHTML = `<span class="jiyu-icon">${data.jiyu.icon}</span><div>${data.jiyu.text}</div>`;
+
+      const checks = loadChecks();
+      const stepsEl = document.getElementById("stepsList");
+      stepsEl.innerHTML = "";
+
+      let doneCount = 0;
+      data.steps.forEach((step, idx) => {
+        const isDone = !!checks[idx];
+        if (isDone) doneCount++;
+        const row = document.createElement("div");
+        row.className = "step" + (isDone ? " done" : "");
+        row.innerHTML = `
+          <div class="checkbox">${isDone ? "✓" : ""}</div>
+          <div class="step-body">
+            <div class="step-role">${step.role}</div>
+            <div class="step-product">${step.product}</div>
+            <div class="step-note">${step.note}</div>
+          </div>
+        `;
+        row.onclick = () => {
+          const updated = loadChecks();
+          updated[idx] = !updated[idx];
+          saveChecks(updated);
+          render();
+        };
+        stepsEl.appendChild(row);
+      });
+
+      document.getElementById("progressText").textContent = `${doneCount} of ${data.steps.length} done`;
+    }
+
+    document.getElementById("btnHome").onclick = () => {
+      state.location = "home";
+      localStorage.setItem("skincare_loc", "home");
+      render();
+    };
+
+    document.getElementById("btnTravel").onclick = () => {
+      state.location = "travel";
+      localStorage.setItem("skincare_loc", "travel");
+      render();
+    };
+
+    document.getElementById("btnAM").onclick = () => {
+      state.period = "am";
+      render();
+    };
+
+    document.getElementById("btnPM").onclick = () => {
+      state.period = "pm";
+      render();
+    };
+
+    document.getElementById("nowBtn").onclick = () => {
+      const now = new Date();
+      state.day = now.getDay();
+      state.period = now.getHours() < 15 ? "am" : "pm";
+      render();
+    };
+
+    document.getElementById("resetBtn").onclick = () => {
+      saveChecks({});
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>
